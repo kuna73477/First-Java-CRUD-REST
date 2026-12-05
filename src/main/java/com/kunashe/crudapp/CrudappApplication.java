@@ -12,18 +12,16 @@ public class CrudappApplication {
 
     private static final Logger log = LoggerFactory.getLogger(CrudappApplication.class);
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SpringApplication.run(CrudappApplication.class, args);
     }
 
     @Bean
     public CommandLineRunner loadData(CustomerRepository repository) {
         return args -> {
-            repository.save(new Customer("Jack", "Bauer"));
-            repository.save(new Customer("Chloe", "O'Brian"));
-            repository.save(new Customer("Kim", "Bauer"));
-            repository.save(new Customer("David", "Palmer"));
-            repository.save(new Customer("Michelle", "Dessler"));
+            repository.save(new Customer("Kunashe", "Mutabeni", "kunashe.mutabeni@example.com"));
+            repository.save(new Customer("Tiffany", "Paula", "tiffany.paula@example.com"));
+            repository.save(new Customer("Shelton", "Moyo", "shelton.moyo@example.com"));
 
             log.info("Customers found with findAll():");
             for (Customer c : repository.findAll()) {
