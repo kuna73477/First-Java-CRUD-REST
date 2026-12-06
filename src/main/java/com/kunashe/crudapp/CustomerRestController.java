@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/customers")
@@ -22,6 +24,14 @@ public class CustomerRestController {
             return repository.findAll();
         }
         return repository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
+    }
+
+        @GetMapping("/statistics")
+    public Map<String, Object> getStatistics() {
+        Map<String, Object> stats = new LinkedHashMap<>();
+        stats.put("totalCustomers", repository.count());
+        stats.put("contributorStudentId", "73403");
+        return stats;
     }
 
     @GetMapping("/{id}")
